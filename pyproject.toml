@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ckg"
+version = "0.1.0"
+description = "Codebase Knowledge Graph — commit-message driven knowledge graph for your repo"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "gitpython>=3.1",
+    "PyYAML>=6.0",
+    "networkx>=3.0",
+    "fastapi>=0.100",
+    "uvicorn>=0.23",
+    "mcp>=1.0",
+    "pydantic>=2.0",
+]
+
+[project.scripts]
+ckg = "ckg.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ckg"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"ckg/ui/dist" = "ckg/ui/dist"
